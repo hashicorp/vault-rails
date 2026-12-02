@@ -4,15 +4,17 @@
 module Vault
   module Rails
     module JSONSerializer
+      # Keyword options only: json 3 takes no positional options hash and has no create_additions option (JSON.parse
+      # never creates objects from "json_class" there). max_nesting was misspelt max_nested, which json 2 ignored and
+      # json 3 rejects.
       DECODE_OPTIONS = {
-        max_nested:       false,
-        create_additions: false,
+        max_nesting: false,
       }.freeze
 
       def self.encode(raw)
         _init!
 
-        JSON.fast_generate(raw)
+        JSON.generate(raw)
       end
 
       def self.decode(raw)
@@ -20,7 +22,7 @@ module Vault
 
         return nil if raw == nil || raw == ""
 
-        JSON.parse(raw, DECODE_OPTIONS)
+        JSON.parse(raw, **DECODE_OPTIONS)
       end
 
       protected
