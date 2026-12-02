@@ -1,5 +1,15 @@
 # Vault Rails Changelog
 
+## Unreleased
+
+BUG FIXES
+
+- Support json 3: `JSONSerializer.decode` passes its options as keywords and no longer passes `create_additions`, which
+  json 3 removed (it raised `ArgumentError: wrong number of arguments`). The misspelt `max_nested` option, ignored by
+  json 2 and rejected by json 3, is now `max_nesting`, so values nested deeper than 100 levels decode.
+- `JSONSerializer.encode` uses `JSON.generate`: json 3 removed `JSON.fast_generate` (in json 2 it was the same as
+  `generate`).
+
 ## v0.12.0 (February 4, 2026)
 
 BREAKING CHANGES

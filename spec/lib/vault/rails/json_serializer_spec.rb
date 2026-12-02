@@ -41,5 +41,15 @@ RSpec.describe Vault::Rails::JSONSerializer do
       let(:raw) { "" }
       it { is_expected.to eq(nil) }
     end
+
+    context "with an object nested deeper than the json default limit of 100" do
+      let(:raw) { "[" * 150 + "]" * 150 }
+      it { is_expected.to eq(150.times.reduce([]) { |inner, _| [inner] }[0]) }
+    end
+
+    context "with a json_class key" do
+      let(:raw) { '{"json_class":"Object","foo":"bar"}' }
+      it { is_expected.to eq("json_class" => "Object", "foo" => "bar") }
+    end
   end
 end
